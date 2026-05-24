@@ -1,0 +1,410 @@
+:root {
+  --ink: #2b1a10;
+  --brown: #5a3218;
+  --deep: #261309;
+  --gold: #f5c85b;
+  --pale: #fff0bf;
+  --amber: #b97729;
+  --green: #2f6f58;
+  --red: #9c3d2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: "Poppins", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 200, 91, .18), transparent 26%),
+    radial-gradient(circle at 82% 18%, rgba(54, 92, 68, .18), transparent 24%),
+    linear-gradient(135deg, #2b160b 0%, #704018 44%, #c79745 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(1180px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 22px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 92px;
+  padding: 16px 20px;
+  border: 2px solid rgba(255, 229, 150, .65);
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(255, 236, 173, .92), rgba(175, 111, 41, .88));
+  box-shadow: 0 16px 36px rgba(31, 15, 6, .28);
+}
+
+.kicker,
+.label-small {
+  margin: 0;
+  color: #6e3c18;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+h1,
+h2 {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-size: clamp(1.7rem, 4vw, 3.35rem);
+  line-height: 1;
+}
+
+.score-card {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 124px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--pale);
+  background: #3d2111;
+  border: 1px solid rgba(255, 218, 129, .72);
+}
+
+.score-card span,
+.score-card small {
+  font-weight: 700;
+}
+
+.score-card strong {
+  grid-row: span 2;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.play-area {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.monument-panel,
+.map-panel {
+  border: 2px solid rgba(255, 229, 150, .66);
+  border-radius: 8px;
+  background: rgba(255, 237, 184, .9);
+  box-shadow: 0 22px 44px rgba(30, 14, 5, .32);
+}
+
+.monument-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 590px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.monument-panel::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(115, 66, 26, .3);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.round-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #44210d;
+  font-size: 1.5rem;
+  background: radial-gradient(circle, #ffe695, #c98529);
+  box-shadow: 0 0 0 5px rgba(245, 200, 91, .24), 0 8px 20px rgba(65, 33, 12, .25);
+  z-index: 1;
+}
+
+.monument-frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 270px;
+  border-radius: 8px;
+  border: 1px solid rgba(89, 48, 17, .35);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(160deg, #5c3218, #be8036 58%, #f0cd75);
+  background-size: 18px 18px, 18px 18px, auto;
+  overflow: hidden;
+}
+
+.monument-frame::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px double rgba(255, 230, 152, .6);
+  border-radius: 6px;
+}
+
+.monument-art {
+  width: 86%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.monument-art svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 16px rgba(38, 19, 9, .38));
+}
+
+.monument-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 5px solid rgba(255, 230, 152, .82);
+  border-radius: 8px;
+  box-shadow: 0 12px 18px rgba(38, 19, 9, .38);
+  filter: sepia(.18) saturate(.9) contrast(1.04);
+}
+
+.monument-panel h2 {
+  z-index: 1;
+  min-height: 72px;
+  margin: 0;
+  color: var(--brown);
+  font-size: 1.65rem;
+  line-height: 1.08;
+}
+
+.actions {
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.icon-button,
+.text-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--pale);
+  background: #432310;
+  box-shadow: 0 8px 18px rgba(55, 27, 11, .22);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.icon-button {
+  width: 52px;
+  font-size: 1.5rem;
+}
+
+.text-button {
+  flex: 1;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.icon-button:hover,
+.text-button:hover {
+  transform: translateY(-2px);
+  background: #603316;
+}
+
+.message {
+  z-index: 1;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #4d2913;
+  font-weight: 800;
+  background: rgba(255, 248, 219, .72);
+}
+
+.message.correct {
+  color: #174d36;
+  background: rgba(204, 244, 217, .82);
+}
+
+.message.wrong {
+  color: #7d2518;
+  background: rgba(255, 218, 204, .82);
+}
+
+.map-panel {
+  min-width: 0;
+  padding: 16px;
+}
+
+.map-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 36px;
+  color: var(--pale);
+  border-radius: 8px;
+  background: linear-gradient(90deg, #482512, #80501f, #482512);
+}
+
+.map-title p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.map-wrap {
+  position: relative;
+  margin-top: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #774719;
+  border: 4px solid #6f3b13;
+  box-shadow: inset 0 0 0 3px rgba(255, 215, 109, .62);
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: sepia(.15) saturate(.94) contrast(1.02);
+}
+
+.map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pin-hit {
+  cursor: pointer;
+}
+
+.pin-target {
+  fill: transparent;
+}
+
+.pin-dot {
+  fill: #ffd76d;
+  stroke: #4c230e;
+  stroke-width: 5;
+  filter: url(#softGlow);
+  animation: pulse 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pin-ring {
+  fill: none;
+  stroke: #fff0b7;
+  stroke-width: 5;
+  opacity: .7;
+  animation: ring 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pin-label {
+  fill: #fff1bf;
+  paint-order: stroke;
+  stroke: #44200d;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  font: 700 30px "Poppins", sans-serif;
+  pointer-events: none;
+}
+
+.pin-hit.correct .pin-dot {
+  fill: #74e3a0;
+}
+
+.pin-hit.wrong .pin-dot {
+  fill: #ff816b;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes ring {
+  0%, 100% { transform: scale(.9); opacity: .36; }
+  50% { transform: scale(1.25); opacity: .78; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 900px) {
+  .play-area {
+    grid-template-columns: 1fr;
+  }
+
+  .monument-panel {
+    min-height: auto;
+  }
+
+  .monument-frame {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  .game-shell {
+    width: min(100vw - 16px, 1180px);
+    padding: 8px 0;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .score-card {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .score-card strong {
+    grid-row: auto;
+    font-size: 2rem;
+  }
+
+  .map-panel,
+  .monument-panel {
+    padding: 12px;
+  }
+
+  .map-svg {
+    min-height: 0;
+  }
+
+  .pin-label {
+    font-size: 24px;
+  }
+}

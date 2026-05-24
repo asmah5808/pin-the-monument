@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pin the Monument: Kerajaan Melayu Awal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="topbar" aria-label="Maklumat permainan">
+      <div>
+        <p class="kicker">Sejarah Tahun 4</p>
+        <h1>Kerajaan Melayu Awal</h1>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span>Skor</span>
+        <strong id="score">0</strong>
+        <small id="progress">1 / 6</small>
+      </div>
+    </section>
+
+    <section class="play-area">
+      <aside class="monument-panel" aria-label="Gambar monumen">
+        <div class="round-badge" aria-hidden="true">&#10022;</div>
+        <div class="monument-frame">
+          <div id="monumentArt" class="monument-art" aria-hidden="true"></div>
+        </div>
+        <p class="label-small">Pin lokasi yang betul</p>
+        <h2 id="monumentName">Tapak Bandar Oc-Eo</h2>
+        <div class="actions">
+          <button id="soundToggle" class="icon-button" type="button" aria-label="Hidupkan atau matikan bunyi" title="Bunyi">
+            <span aria-hidden="true">ON</span>
+          </button>
+          <button id="nextButton" class="text-button" type="button">Seterusnya</button>
+        </div>
+        <p id="message" class="message" aria-live="assertive">Pilih pin pada peta.</p>
+      </aside>
+
+      <section class="map-panel" aria-label="Peta Alam Melayu">
+        <div class="map-title">
+          <span aria-hidden="true">&#10070;</span>
+          <p>Peta Alam Melayu Klasik</p>
+          <span aria-hidden="true">&#10070;</span>
+        </div>
+        <div class="map-wrap">
+          <img class="map-image" src="assets/peta-alam-melayu.png" alt="Peta Laut China Selatan dan Alam Melayu">
+          <svg class="map-svg" viewBox="0 0 1536 1024" role="img" aria-label="Pin interaktif kerajaan awal pada peta Alam Melayu">
+            <defs>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="pins"></g>
+          </svg>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
